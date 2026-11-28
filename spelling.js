@@ -1,4 +1,5 @@
 const all_words = {
+    "202647": ["perfume", "prune", "tune", "flute", "delete", "extreme", "trapeze", "theme", "what", "oh"],
     "202646": ["sunshine", "slide", "drive", "prize", "bone", "stone", "note", "alone", "all", "are"],
     "202644": ["cake", "name", "grape", "ape", "ate", "tail", "paint", "tray", "they", "here"],
     "202643": ["seals", "eat", "seaweed", "leaf", "treat", "queen", "weekend", "come", "there", "Mr"],
@@ -6,6 +7,18 @@ const all_words = {
 }
 
 const all_phrases = {
+    "202647": [
+        "Mum's perfume smells like flowers.",
+        "A prune is a dried plum.",
+        "She hummed a happy tune.",
+        "He played a song on his flute.",
+        "Press the button to delete the photo.",
+        "Skydiving is an extreme sport.",
+        "The acrobat swung on the trapeze at the circus.",
+        "The theme of our party was pirates.",
+        "What would you like for lunch?",
+        "Oh no, I dropped my ice cream!"
+    ],
     "202646": [
         "We played outside in the warm sunshine.",
         "I went down the big slide at the park.",

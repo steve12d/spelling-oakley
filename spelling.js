@@ -1,4 +1,5 @@
 const all_words = {
+    "202648": ["fountain", "ground", "cloud", "scout", "sprout", "proud", "sound", "could", "should", "would"],
     "202647": ["perfume", "prune", "tune", "flute", "delete", "extreme", "trapeze", "theme", "what", "oh"],
     "202646": ["sunshine", "slide", "drive", "prize", "bone", "stone", "note", "alone", "all", "are"],
     "202644": ["cake", "name", "grape", "ape", "ate", "tail", "paint", "tray", "they", "here"],
@@ -7,6 +8,18 @@ const all_words = {
 }
 
 const all_phrases = {
+    "202648": [
+        "We threw a coin into the fountain.",
+        "The leaves fell to the ground.",
+        "A big grey cloud covered the sun.",
+        "My brother is a scout and loves camping.",
+        "A little green sprout grew from the seed.",
+        "Mum was proud of my good work.",
+        "I heard the sound of the rain on the roof.",
+        "I could see the sea from my window.",
+        "You should wear a coat when it is cold.",
+        "Would you like to play with me?"
+    ],
     "202647": [
         "Mum's perfume smells like flowers.",
         "A prune is a dried plum.",

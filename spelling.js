@@ -1,5 +1,5 @@
 const all_words = {
-    "202647": ["perfume", "prune", "tune", "flute", "delete", "extreme", "trapeze", "theme", "what"],
+    "202647": ["perfume", "prune", "tune", "flute", "delete", "extreme", "trapeze", "theme", "what", "oh"],
     "202646": ["sunshine", "slide", "drive", "prize", "bone", "stone", "note", "alone", "all", "are"],
     "202644": ["cake", "name", "grape", "ape", "ate", "tail", "paint", "tray", "they", "here"],
     "202643": ["seals", "eat", "seaweed", "leaf", "treat", "queen", "weekend", "come", "there", "Mr"],
@@ -16,7 +16,8 @@ const all_phrases = {
         "Skydiving is an extreme sport.",
         "The acrobat swung on the trapeze at the circus.",
         "The theme of our party was pirates.",
-        "What would you like for lunch?"
+        "What would you like for lunch?",
+        "Oh no, I dropped my ice cream!"
     ],
     "202646": [
         "We played outside in the warm sunshine.",

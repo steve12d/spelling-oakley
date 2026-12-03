@@ -2,6 +2,11 @@
 
 Fork of [spelling-bee](https://github.com/steve12d/spelling-bee) with the Oakley College (Gran Canaria) spelling lists. Add each new list to `all_words` / `all_phrases` in `spelling.js`, keyed by ISO year+week (e.g. `202642`). The latest week loads by default; older weeks via `?week=YYYYWW`.
 
+There are two games, each with its own word lists:
+
+- **Spidey Spelling** (`/`): lists in `spelling.js`.
+- **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Lists in `keeper/words.js`.
+
 
 ## Spelling Bee Admin Tool
 

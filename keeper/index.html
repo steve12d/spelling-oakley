@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Keeper Spelling</title>
+    <meta name="description" content="A penalty-saving spelling game for Oakley College kids! Spell the word right and the keeper makes the save.">
+    <meta name="theme-color" content="#0f1c3f">
+
+    <meta property="og:title" content="Super Keeper Spelling">
+    <meta property="og:description" content="A penalty-saving spelling game for Oakley College kids! Spell the word right and the keeper makes the save.">
+    <meta property="og:image" content="https://spelling-oakley.netlify.app/keeper/icon-512.png">
+    <meta property="og:url" content="https://spelling-oakley.netlify.app/keeper/">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="keeper.css?v1">
+
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+</head>
+<body onkeydown="event.preventDefault()">
+    <header id="topbar">
+        <div class="brand">
+            <img src="icon.svg" width="38" height="38" alt="">
+            <h1>Super Keeper</h1>
+        </div>
+        <div id="scoreboard" aria-label="Score">
+            <div><span class="digit" id="saves">0</span><span class="lbl">saves</span></div>
+            <span class="sep">:</span>
+            <div><span class="digit" id="goals">0</span><span class="lbl">goals</span></div>
+        </div>
+    </header>
+
+    <div id="stage">
+        <svg id="scene" viewBox="0 0 400 230" role="img" aria-label="Penalty: you are the goalkeeper">
+            <defs>
+                <pattern id="crowd" width="14" height="11" patternUnits="userSpaceOnUse">
+                    <circle cx="3.5" cy="3.5" r="2.6" fill="#f4a261"/>
+                    <circle cx="10.5" cy="3.5" r="2.6" fill="#e9edf5"/>
+                    <circle cx="0" cy="9" r="2.6" fill="#ffd166"/>
+                    <circle cx="7" cy="9" r="2.6" fill="#ef476f"/>
+                    <circle cx="14" cy="9" r="2.6" fill="#ffd166"/>
+                </pattern>
+                <pattern id="net" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path d="M0 0 L7 7 M7 0 L0 7" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>
+                </pattern>
+                <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </radialGradient>
+                <g id="ballArt">
+                    <circle r="9" fill="#fff" stroke="#1a1a1a" stroke-width="1.2"/>
+                    <path d="M0 -3.6 L3.4 -1.1 L2.1 2.9 L-2.1 2.9 L-3.4 -1.1 Z" fill="#1a1a1a"/>
+                    <path d="M0 -3.6 V-8.9 M3.4 -1.1 L8.4 -2.8 M2.1 2.9 L5.2 7.1 M-2.1 2.9 L-5.2 7.1 M-3.4 -1.1 L-8.4 -2.8" stroke="#1a1a1a" stroke-width="1"/>
+                </g>
+            </defs>
+
+            <!-- stadium -->
+            <rect width="400" height="96" fill="#0f1c3f"/>
+            <rect y="12" width="400" height="72" fill="url(#crowd)" opacity=".75"/>
+            <circle cx="40" cy="6" r="22" fill="url(#glow)"/>
+            <circle cx="360" cy="6" r="22" fill="url(#glow)"/>
+            <rect y="84" width="400" height="12" fill="#c8ff1a"/>
+            <text x="200" y="93" text-anchor="middle" class="adboard">SPELLING CUP ★ SUPER KEEPER ★ SPELLING CUP</text>
+
+            <!-- pitch -->
+            <rect y="96" width="400" height="134" fill="#2f9a43"/>
+            <rect y="108" width="400" height="14" fill="#2a8a3c"/>
+            <rect y="138" width="400" height="18" fill="#2a8a3c"/>
+            <rect y="176" width="400" height="22" fill="#2a8a3c"/>
+            <g stroke="#fff" stroke-width="2" fill="none" opacity=".9">
+                <path d="M0 172 H400"/>
+                <path d="M52 172 L28 198 H372 L348 172"/>
+            </g>
+            <ellipse cx="200" cy="216" rx="5" ry="2" fill="#fff"/>
+
+            <!-- goal -->
+            <g id="net"><rect x="92" y="62" width="216" height="110" fill="#000" fill-opacity=".18"/><rect x="92" y="62" width="216" height="110" fill="url(#net)"/></g>
+            <rect x="86" y="56" width="228" height="6" fill="#fff"/>
+            <rect x="86" y="56" width="6" height="117" fill="#fff"/>
+            <rect x="308" y="56" width="6" height="117" fill="#fff"/>
+
+            <!-- the keeper (you!) -->
+            <g id="keeper" class="ready"><g class="jump"><g class="bob">
+                <path d="M-6 -30 L-12 -4 M6 -30 L12 -4" stroke="#f1c27d" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-10.6 -13 L-12 -4 M10.6 -13 L12 -4" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+                <ellipse cx="-13" cy="-1" rx="6" ry="3" fill="#111"/>
+                <ellipse cx="13" cy="-1" rx="6" ry="3" fill="#111"/>
+                <path d="M-12 -40 H12 L13 -27 H2 L0 -31 L-2 -27 H-13 Z" fill="#111"/>
+                <g class="arms-ready">
+                    <path d="M-10 -58 L-27 -44 M10 -58 L27 -44" stroke="#c8ff1a" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="-29" cy="-42" r="5.5" class="glove"/>
+                    <circle cx="29" cy="-42" r="5.5" class="glove"/>
+                </g>
+                <g class="arms-up">
+                    <path d="M-10 -58 L-8 -82 M10 -58 L8 -82" stroke="#c8ff1a" stroke-width="7" stroke-linecap="round"/>
+                    <use href="#ballArt" class="held-ball" transform="translate(0 -93) scale(.68)"/>
+                    <circle cx="-7.5" cy="-87" r="5.5" class="glove"/>
+                    <circle cx="7.5" cy="-87" r="5.5" class="glove"/>
+                </g>
+                <rect x="-13" y="-64" width="26" height="26" rx="6" fill="#c8ff1a"/>
+                <rect x="-13" y="-50" width="26" height="4" fill="#111" opacity=".75"/>
+                <path d="M-4 -64 L0 -59 L4 -64" stroke="#111" stroke-width="1.5" fill="none"/>
+                <circle cx="0" cy="-73" r="9" fill="#f1c27d"/>
+                <path d="M-9 -75 Q-8 -85 0 -84 Q8 -85 9 -75 Q5 -79 0 -79 Q-5 -79 -9 -75 Z" fill="#4a2c12"/>
+                <circle cx="-3" cy="-73" r="1.2" fill="#222"/>
+                <circle cx="3" cy="-73" r="1.2" fill="#222"/>
+                <path d="M-3 -69 Q0 -66.5 3 -69" stroke="#222" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </g></g></g>
+
+            <!-- teammates who run in for the hug -->
+            <g id="mateL" class="mate"><g class="jump">
+                <path d="M-6 -30 L-10 -4 M6 -30 L10 -4" stroke="#8d5524" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-9 -13 L-10 -4 M9 -13 L10 -4" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <ellipse cx="-11" cy="-1" rx="6" ry="3" fill="#111"/>
+                <ellipse cx="11" cy="-1" rx="6" ry="3" fill="#111"/>
+                <path d="M-12 -40 H12 L13 -27 H2 L0 -31 L-2 -27 H-13 Z" fill="#fff"/>
+                <path d="M-10 -58 L-20 -80" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="-21" cy="-83" r="4" fill="#8d5524"/>
+                <rect x="-13" y="-64" width="26" height="26" rx="6" fill="#1f5fff"/>
+                <text x="0" y="-45" text-anchor="middle" class="kitnum">4</text>
+                <circle cx="0" cy="-73" r="9" fill="#8d5524"/>
+                <path d="M-9 -76 Q-6 -86 0 -84 Q7 -86 9 -76 Q4 -80 -9 -76 Z" fill="#111"/>
+                <circle cx="-3" cy="-73" r="1.2" fill="#111"/>
+                <circle cx="3" cy="-73" r="1.2" fill="#111"/>
+                <path d="M-3.5 -69 Q0 -65 3.5 -69 Z" fill="#fff" stroke="#111" stroke-width=".8"/>
+                <path d="M10 -58 L33 -62" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="34" cy="-62" r="4" fill="#8d5524"/>
+            </g></g>
+            <g id="mateR" class="mate"><g class="jump">
+                <path d="M-6 -30 L-10 -4 M6 -30 L10 -4" stroke="#f1c27d" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-9 -13 L-10 -4 M9 -13 L10 -4" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <ellipse cx="-11" cy="-1" rx="6" ry="3" fill="#111"/>
+                <ellipse cx="11" cy="-1" rx="6" ry="3" fill="#111"/>
+                <path d="M-12 -40 H12 L13 -27 H2 L0 -31 L-2 -27 H-13 Z" fill="#fff"/>
+                <path d="M10 -58 L20 -80" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="21" cy="-83" r="4" fill="#f1c27d"/>
+                <rect x="-13" y="-64" width="26" height="26" rx="6" fill="#1f5fff"/>
+                <text x="0" y="-45" text-anchor="middle" class="kitnum">7</text>
+                <circle cx="0" cy="-73" r="9" fill="#f1c27d"/>
+                <path d="M-9 -74 Q-9 -86 0 -84 Q9 -86 9 -74 Q6 -80 0 -80 Q-6 -80 -9 -74 Z" fill="#e0a526"/>
+                <circle cx="-3" cy="-73" r="1.2" fill="#111"/>
+                <circle cx="3" cy="-73" r="1.2" fill="#111"/>
+                <path d="M-3.5 -69 Q0 -65 3.5 -69 Z" fill="#fff" stroke="#111" stroke-width=".8"/>
+                <path d="M-10 -58 L-33 -62" stroke="#1f5fff" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="-34" cy="-62" r="4" fill="#f1c27d"/>
+            </g></g>
+
+            <!-- the striker, seen from behind -->
+            <g id="striker"><g class="jump">
+                <path d="M-6 -30 L-9 -4 M6 -30 L9 -4" stroke="#e8b98a" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-8.2 -14 L-9 -4 M8.2 -14 L9 -4" stroke="#e63946" stroke-width="7" stroke-linecap="round"/>
+                <ellipse cx="-10" cy="-1" rx="5" ry="3" fill="#111"/>
+                <ellipse cx="10" cy="-1" rx="5" ry="3" fill="#111"/>
+                <rect x="-12" y="-40" width="24" height="12" rx="2" fill="#fff"/>
+                <g class="arms-down">
+                    <path d="M-11 -58 L-17 -40 M11 -58 L17 -40" stroke="#e63946" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="-17.5" cy="-37" r="3.6" fill="#e8b98a"/>
+                    <circle cx="17.5" cy="-37" r="3.6" fill="#e8b98a"/>
+                </g>
+                <g class="arms-up">
+                    <path d="M-11 -58 L-22 -80 M11 -58 L22 -80" stroke="#e63946" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="-23" cy="-83" r="3.6" fill="#e8b98a"/>
+                    <circle cx="23" cy="-83" r="3.6" fill="#e8b98a"/>
+                </g>
+                <rect x="-13" y="-64" width="26" height="26" rx="6" fill="#e63946"/>
+                <text x="0" y="-44" text-anchor="middle" class="kitnum big">9</text>
+                <circle cx="-9" cy="-72" r="2.6" fill="#e8b98a"/>
+                <circle cx="9" cy="-72" r="2.6" fill="#e8b98a"/>
+                <circle cx="0" cy="-73" r="9" fill="#2b1a0e"/>
+            </g></g>
+
+            <!-- the ball -->
+            <ellipse id="ballShadow" cx="200" cy="222" rx="8" ry="2.5" fill="#000" opacity=".25"/>
+            <use id="ball" href="#ballArt"/>
+        </svg>
+        <div id="banner" class="banner hidden" aria-live="polite"></div>
+    </div>
+
+    <ol id="shootout" aria-label="Penalties"></ol>
+
+    <div id="controls">
+        <div class="flashcard" onclick="toggleCard()" role="button" aria-label="Peek at the word">
+            <div class="card-inner">
+                <div class="card-front"><span>Peek 👀</span></div>
+                <div class="card-back"><span id="cardWord"></span></div>
+            </div>
+        </div>
+        <button class="listen" onclick="speakWord()" title="Listen to the word">&#x1F50A; Listen <span id="accentLabel" class="accent"></span></button>
+    </div>
+
+    <p id="feedback"></p>
+    <input type="text" id="userInput" readonly aria-label="Your spelling">
+    <div id="virtualKeyboard"></div>
+
+    <script src="words.js?w202649"></script>
+    <script src="keeper.js?v1"></script>
+    <script src="../confetti.js"></script>
+</body>
+</html>

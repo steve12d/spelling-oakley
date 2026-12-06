@@ -3,97 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spidey Spelling</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/styles.css?v4">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Makes the site responsive -->
-    <meta name="description" content="A web-slinging spelling game for Oakley College kids! Test your spelling skills with our interactive flashcards.">
-
-    <meta property="og:title" content="Spidey Spelling for Oakley College Kids">
-    <meta property="og:description" content="A web-slinging spelling game for Oakley College kids! Test and improve your spelling skills with our interactive flashcards.">
-    <meta property="og:image" content="https://spelling-oakley.netlify.app/assets/android-chrome-512x512.png">
+    <title>Oakley Spelling Games</title>
+    <script>
+        // Old bookmarks like /?week=202648 were for Spidey Spelling, which now lives at /spidey/
+        if (new URLSearchParams(location.search).has('week')) location.replace('/spidey/' + location.search);
+    </script>
+    <meta name="description" content="Spelling games for Oakley College kids: Spidey Spelling and Super Keeper.">
+    <meta name="theme-color" content="#1b2d5e">
+    <meta property="og:title" content="Oakley Spelling Games">
+    <meta property="og:description" content="Spelling games for Oakley College kids: Spidey Spelling and Super Keeper.">
+    <meta property="og:image" content="https://spelling-oakley.netlify.app/keeper/icon-512.png">
     <meta property="og:url" content="https://spelling-oakley.netlify.app/">
     <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary"> <!-- 'summary' for smaller image card -->
-    <meta name="twitter:title" content="Spidey Spelling for Oakley College Kids">
-    <meta name="twitter:description" content="A web-slinging spelling game for Oakley College kids! Test and improve your spelling skills with our interactive flashcards.">
-    <meta name="twitter:image" content="https://spelling-oakley.netlify.app/assets/android-chrome-512x512.png">
-
-    <!-- Standard favicon -->
-    <link rel="icon" href="/assets/spider.svg" type="image/svg+xml">
-    
-    <!-- PNG icons for different sizes -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-
-    <!-- Apple Touch Icon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-
-    <!-- Android Chrome Icons -->
-    <link rel="icon" sizes="192x192" href="/assets/android-chrome-192x192.png">
-    <link rel="icon" sizes="512x512" href="/assets/android-chrome-512x512.png">
+    <link rel="icon" href="/assets/games.svg" type="image/svg+xml">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px 16px 32px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #fff;
+            text-align: center;
+            background: linear-gradient(180deg, #0f1c3f 0%, #1b2d5e 60%, #26407f 100%) fixed;
+        }
+        h1 {
+            font-family: 'Russo One', 'Arial Black', sans-serif;
+            font-weight: normal;
+            font-size: clamp(1.8rem, 7vw, 2.6rem);
+            margin: 8px 0 4px;
+            text-shadow: 3px 3px 0 #000;
+        }
+        .strap { margin: 0 0 24px; color: #c7d2ee; font-size: 1.05rem; }
+        .games { display: grid; gap: 18px; max-width: 560px; margin: 0 auto; }
+        .game {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            text-align: left;
+            text-decoration: none;
+            color: inherit;
+            border: 3px solid #000;
+            border-radius: 18px;
+            transition: transform .15s;
+        }
+        .game:hover, .game:focus-visible { transform: translateY(-3px) rotate(-.5deg); }
+        .game:active { transform: translateY(2px); }
+        .game img { width: 84px; height: 84px; flex: 0 0 auto; }
+        .game h2 { margin: 0 0 4px; font-weight: normal; }
+        .game p { margin: 0 0 8px; font-size: .95rem; line-height: 1.35; }
+        .play {
+            display: inline-block;
+            padding: 5px 14px;
+            border: 2px solid #000;
+            border-radius: 999px;
+            font-weight: bold;
+            box-shadow: 0 3px 0 #000;
+        }
+        .spidey {
+            background: #eaf0fb;
+            color: #1a1a1a;
+            box-shadow: 6px 6px 0 #1d3fbf;
+        }
+        .spidey h2 {
+            font-family: 'Bangers', Impact, sans-serif;
+            font-size: 2rem;
+            letter-spacing: 1px;
+            color: #e0262b;
+            -webkit-text-stroke: 1px #1a1a1a;
+            text-shadow: 2px 2px 0 #1d3fbf;
+        }
+        .spidey .play { background: #e0262b; color: #fff; }
+        .keeper {
+            background: linear-gradient(180deg, #2f9a43, #1f6b2e);
+            box-shadow: 6px 6px 0 #c8ff1a;
+        }
+        .keeper h2 { font-family: 'Russo One', 'Arial Black', sans-serif; font-size: 1.6rem; text-shadow: 2px 2px 0 #000; }
+        .keeper .play { background: #c8ff1a; color: #000; }
+        .keeper img { border-radius: 16px; }
+        footer { margin-top: 28px; color: #9fb0d8; font-size: .85rem; }
+    </style>
 </head>
-<body onkeydown="event.preventDefault()">
-    <div id="header">
-        <img id="header-image" src="assets/spider.svg" width="56" height="56" alt=""/>
-        <h2>Spidey Spelling</h2>
-    </div>
-    
-    <div id="dashboard" class="dashboard">
-        <div class="dashcards" style="flex-grow:1">
-            <div>Word List:</div>
-            <ul id="wordList"></ul>
-        </div>
-        <div class="dashcards" style="flex-grow:3">
-            <!-- <p>Current Word: <span id="currentWordNumber">1</span> of <span id="totalWords"></span></p> -->
+<body>
+    <h1>Pick a game!</h1>
+    <p class="strap">Practise this week's spelling words</p>
 
-            <div class="flashcard" onclick="toggleCard()" role="button" aria-label="Reveal the word">
-                <div class="card-inner">
-                    <div class="card-front">
-                        <p>Reveal the word!</p>
-                        <img src="assets/spider-swing.svg" id="answer-correct-img" alt="Correct Answer Image" style="display: none;">
-                    </div>
-                    <div class="card-back">
-                        <p id="cardWord"></p>
-                    </div>
-                </div>
+    <main class="games">
+        <a class="game spidey" href="/spidey/">
+            <img src="/assets/spider.svg" alt="">
+            <div>
+                <h2>Spidey Spelling</h2>
+                <p>Listen to the word, then spell it to make Spidey swing!</p>
+                <span class="play">Play &#x25B6;</span>
             </div>
-            <br/>
-            
-            <button class="listen" onclick="speakWord()" title="Listen to the word">&#x1F50A; Listen <span id="accentLabel" class="accent"></span></button>
-        </div>
-        <!-- <div>
-            <button class="toggleButton" onclick="toggleSettings()">
-                <span>&#9881;</span>
-            </button>
-        </div> -->
-    </div>
-    <div id="settingsMenu" class="dashboard hidden">
-        <div style="flex-grow:1">
-        </div>
-        <div style="flex-grow:3">
-            <p><button class="listen" onclick="savePreferences('random')">Random</button></p>
-            <p><button class="listen" onclick="savePreferences('assets/spider-swing.svg')">Spidey</button></p>
-            <p><button class="listen" onclick="savePreferences('assets/dancing-t-rex.gif')">Dancing T-Rex</button></p>
-            <p><button class="listen" onclick="savePreferences('assets/velociraptors.gif')">Velociraptors</button></p>
-            <p><button class="listen" onclick="savePreferences('assets/peppa-george2.gif')">Peppa &amp; George</button></p>
-            <p><button class="listen" onclick="savePreferences('assets/pikachu-dance.gif')">Pikachu</button></p>
-        </div>
-        <!-- <div>
-            <button class="toggleButton" onclick="toggleSettings()">
-                <span>&#9881;</span>
-            </button>
-        </div> -->
-    </div>
-    
-    <input type="text" id="userInput" readonly>
-    <p id="feedback"></p>
-    <div id="virtualKeyboard"></div>
+        </a>
+        <a class="game keeper" href="/keeper/">
+            <img src="/keeper/icon.svg" alt="">
+            <div>
+                <h2>Super Keeper</h2>
+                <p>You're in goal! Spell the word right to save the penalty. Pick your keeper, and try Easy mode with letter tiles.</p>
+                <span class="play">Play &#x25B6;</span>
+            </div>
+        </a>
+    </main>
 
-    <script src="spelling.js?w202648"></script>
-    <script src="confetti.js"></script>
+    <footer>Each game can be installed as its own app: open it and tap <b>Install app</b>.</footer>
 </body>
 </html>

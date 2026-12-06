@@ -2,24 +2,51 @@
 
 /* Super Keeper: every word is a penalty and you are the goalkeeper.
    Spell it with no slips (and no peeking) and you make the save, then your
-   teammates run in for a hug. A slip or a peek and the striker scores. */
+   teammates run in for a hug. A slip or a peek and the striker scores (Easy mode forgives one wrong box). */
 
-/* ---------- which word list ---------- */
-const _urlWeek = new URLSearchParams(window.location.search).get('week');
-const current_week = (_urlWeek && Object.prototype.hasOwnProperty.call(all_words, _urlWeek))
-    ? _urlWeek
-    : Math.max(...Object.keys(all_words).map(Number)).toString();
-const quizwords = all_words[current_week];
-const phrases = all_phrases[current_week];
+/* ---------- which word list (one per child, in /words/*.js) ---------- */
+const _params = new URLSearchParams(window.location.search);
+const _urlWeek = _params.get('week');
+let listId;            // 'brother' | 'sister'
+let current_week;      // ISO year+week, e.g. "202649"
+let quizwords;
+let phrases;
+
+function loadList(id) {
+    listId = WORD_LISTS[id] ? id : Object.keys(WORD_LISTS)[0];
+    const list = WORD_LISTS[listId];
+    current_week = (_urlWeek && Object.prototype.hasOwnProperty.call(list.words, _urlWeek))
+        ? _urlWeek
+        : Math.max(...Object.keys(list.words).map(Number)).toString();
+    quizwords = list.words[current_week];
+    phrases = list.phrases[current_week];
+}
+
+// "Week 49 (30 Nov)": ISO week number and the Monday it starts on
+function weekLabel(yyyyww) {
+    const year = Number(yyyyww.slice(0, 4));
+    const week = Number(yyyyww.slice(4));
+    const jan4 = new Date(Date.UTC(year, 0, 4));
+    const monday = new Date(jan4);
+    monday.setUTCDate(jan4.getUTCDate() - ((jan4.getUTCDay() + 6) % 7) + (week - 1) * 7);
+    const date = monday.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    return `Week ${week} (${date})`;
+}
+
+const listLabel = () => `${WORD_LISTS[listId].name}'s words · ${weekLabel(current_week)}`;
+
+loadList(_params.get('list') || storageGet('keeperList') || 'brother');
 
 /* ---------- state ---------- */
 let currentWordIndex = 0;
 let currentQuizWord = quizwords[0];
 let slipped = false;      // typed a wrong letter during this word
+let freeMissUsed = false; // easy mode forgives the first wrong box of each word
 let peeked = false;       // flipped the card by hand during this word
 let busy = true;          // keyboard locked: before kick-off and while a penalty plays
 let autoPeeking = false;
 let results = [];         // 'save' | 'goal' for each word taken so far
+let round = 0;            // bumped when the word list changes, to drop a penalty still playing
 
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -296,6 +323,7 @@ function setFeedback(text, kind) {
 function displayCard() {
     currentQuizWord = quizwords[currentWordIndex];
     slipped = false;
+    freeMissUsed = false;
     peeked = false;
     $('cardWord').textContent = currentQuizWord;
     $('userInput').value = '';
@@ -352,7 +380,9 @@ async function wordFinished() {
     busy = true;
     hideCard();
     drawMarkers();
+    const thisRound = round;
     await takePenalty(!slipped && !peeked);
+    if (thisRound !== round) return; // the word list was switched mid-penalty
 
     if (currentWordIndex < quizwords.length - 1) {
         currentWordIndex += 1;
@@ -568,12 +598,49 @@ function setMode(newMode) {
     mode = newMode;
     storageSet('keeperMode', mode);
     document.body.classList.toggle('easy', mode === 'easy');
-    document.querySelectorAll('.mode-toggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    document.querySelectorAll('.mode-toggle button[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
     if (changed) {
         $('userInput').value = '';
         setupTiles();
         if ($('banner').classList.contains('intro')) showIntro();
     }
+}
+
+function buildListToggle() {
+    const box = $('listToggle');
+    for (const [id, list] of Object.entries(WORD_LISTS)) {
+        const latest = Math.max(...Object.keys(list.words).map(Number)).toString();
+        const button = document.createElement('button');
+        button.dataset.list = id;
+        button.textContent = list.name;
+        const small = document.createElement('small');
+        small.textContent = weekLabel(id === listId ? current_week : latest);
+        button.appendChild(small);
+        button.onclick = () => setList(id);
+        box.appendChild(button);
+    }
+    markList();
+}
+
+function markList() {
+    document.querySelectorAll('#listToggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.list === listId));
+}
+
+// Switching lists starts a fresh shootout with that child's words
+function setList(id) {
+    if (id === listId) return;
+    storageSet('keeperList', id);
+    round += 1;
+    loadList(id);
+    markList();
+    resetScene();
+    busy = true;
+    results = [];
+    currentWordIndex = 0;
+    updateScore();
+    hideCard();
+    displayCard();
+    showIntro();
 }
 
 function openSettings() {
@@ -620,6 +687,17 @@ function setupTiles() {
     });
 }
 
+// Easy mode: the first wrong box of a word is a free miss, the next one is a slip
+function easyMiss() {
+    if (slipped) return;
+    if (!freeMissUsed) {
+        freeMissUsed = true;
+        setFeedback('Free miss! Next wrong box and the striker scores.', 'warn');
+        return;
+    }
+    registerSlip('Oh no! The striker smells a goal…');
+}
+
 const emptySlots = () => [...document.querySelectorAll('#slots .slot:not(.filled)')];
 
 function placeTile(tile, slot) {
@@ -637,7 +715,7 @@ function placeTile(tile, slot) {
             void el.offsetWidth;
             el.classList.add('shake');
         }
-        registerSlip('Not that box! The striker smells a goal…');
+        easyMiss();
     }
 }
 
@@ -650,7 +728,7 @@ function typeTile(key) {
         placeTile(tile, slot);
     } else {
         playWrongLetter();
-        registerSlip('Not that letter! The striker smells a goal…');
+        easyMiss();
     }
 }
 
@@ -731,13 +809,14 @@ function tilePointerUp() {
 function showIntro() {
     showBanner('READY, KEEPER?', 'intro',
         mode === 'easy'
-            ? 'Drag the letters into the right boxes to save the penalty. A wrong box or a peek and they score!'
-            : 'Spell the word right to save the penalty. A slip or a peek and they score!',
+            ? `${listLabel()}. Drag the letters into the right boxes to save the penalty. You get one free miss per word!`
+            : `${listLabel()}. Spell the word right to save the penalty. A slip or a peek and they score!`,
         [{ label: 'Kick off!', onClick: kickOff }, { label: '👕 Keeper & mode', secondary: true, onClick: openSettings }]);
 }
 
 createVirtualKeyboard();
 buildAvatarGrid();
+buildListToggle();
 setAvatar(avatar);
 setMode(mode);
 displayCard();

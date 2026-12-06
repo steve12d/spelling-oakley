@@ -1,11 +1,11 @@
 # Spelling Bee — Oakley College
 
-Fork of [spelling-bee](https://github.com/steve12d/spelling-bee) with the Oakley College (Gran Canaria) spelling lists. Add each new list to `all_words` / `all_phrases` in the game's word file, keyed by ISO year+week (e.g. `202642`). The latest week loads by default; older weeks via `?week=YYYYWW`.
+Fork of [spelling-bee](https://github.com/steve12d/spelling-bee) with the Oakley College (Gran Canaria) spelling lists. Word lists live in `words/`, one file per child: `words/sister.js` and `words/brother.js`. Add each new list at the top of `words` and `phrases`, keyed by ISO year+week (e.g. `202648`). The latest week loads by default; older weeks via `?week=YYYYWW`.
 
-The home page (`/`) is an app finder. There are two games, each with its own word lists:
+The home page (`/`) is an app finder. There are two games:
 
-- **Spidey Spelling** (`/spidey/`): lists in `spidey/spelling.js`.
-- **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Pick a keeper avatar, and switch on Easy mode to drag letter tiles instead of typing. Lists in `keeper/words.js`.
+- **Spidey Spelling** (`/spidey/`): plays Sister's lists.
+- **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Pick a keeper avatar, switch between Brother's and Sister's lists (or add `?list=sister`), and switch on Easy mode to drag letter tiles instead of typing (one free wrong box per word).
 
 Each game folder has its own `site.webmanifest`, and `install.js` registers the shared `sw.js` for it, so each game can be installed as its own app.
 

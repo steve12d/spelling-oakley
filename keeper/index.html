@@ -255,10 +255,12 @@
         <div class="sheet" role="dialog" aria-label="Settings">
             <h2>Choose your keeper</h2>
             <div id="avatarGrid" class="avatar-grid"></div>
+            <h2>Word list</h2>
+            <div id="listToggle" class="mode-toggle"></div>
             <h2>Game mode</h2>
             <div class="mode-toggle">
                 <button data-mode="normal" onclick="setMode('normal')">&#x2328;&#xFE0F; Normal<small>Type the word</small></button>
-                <button data-mode="easy" onclick="setMode('easy')">&#x1F9E9; Easy<small>Drag the letter tiles</small></button>
+                <button data-mode="easy" onclick="setMode('easy')">&#x1F9E9; Easy<small>Drag letter tiles, one free miss</small></button>
             </div>
             <div class="sheet-actions">
                 <button id="installButton" class="install-button" hidden>&#x1F4F2; Install app</button>
@@ -267,8 +269,9 @@
         </div>
     </div>
 
-    <script src="words.js?w202649"></script>
-    <script src="keeper.js?v2"></script>
+    <script src="../words/brother.js?w202649"></script>
+    <script src="../words/sister.js?w202648"></script>
+    <script src="keeper.js?v3"></script>
     <script src="../confetti.js"></script>
     <script src="../install.js"></script>
 </body>

@@ -500,3 +500,20 @@ ul#wordList li {
     margin-left: 4px;
     vertical-align: middle;
 }
+
+/* Install app button (shown only when the browser can install the game) */
+.install-button {
+    display: block;
+    margin: 0 auto 8px;
+    font-family: 'Bangers', Impact, 'Arial Black', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: white;
+    background: var(--spidey-blue);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--spidey-red);
+    padding: 6px 14px;
+    cursor: pointer;
+}
+.install-button[hidden] { display: none; }

@@ -83,7 +83,7 @@ const all_phrases = {
 }
 
 const correct_images = [
-    'assets/spider-swing.svg'
+    '../assets/spider-swing.svg'
 ]
 
 function getLatestWeek() {
@@ -93,7 +93,7 @@ function getLatestWeek() {
 }
 
 function getWeekNumberFromUrl() {
-    // Assuming the URL is something like "http://spelling-oakley.netlify.app/?week=202642"
+    // Assuming the URL is something like "https://spelling-oakley.netlify.app/spidey/?week=202642"
   
     // Use window.location.search to get the query string from the current page URL
     const queryString = window.location.search;
@@ -262,7 +262,7 @@ function checkAnswer() {
         //document.getElementById("feedback").textContent = "Correct! Well done!";
         
         // Play trumpet sound
-        let audio = new Audio('assets/trumpet.mp3');
+        let audio = new Audio('../assets/trumpet.mp3');
         audio.play();
         
         // Show the chosen image. It sits on the card front, so turn the card
@@ -451,6 +451,8 @@ function loadPreferences() {
         localstorage_set('correctImg', "random");
         correctImg = "random";
     }
+    // Choices saved before the move to /spidey/ were relative to the site root
+    if (correctImg.startsWith('assets/')) correctImg = '../' + correctImg;
     if (correctImg != "random") {
         document.getElementById('answer-correct-img').src = correctImg; // Set the image source
     } else {

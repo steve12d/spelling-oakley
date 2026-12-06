@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spidey Spelling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css?v4">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Makes the site responsive -->
+    <meta name="description" content="A web-slinging spelling game for Oakley College kids! Test your spelling skills with our interactive flashcards.">
+
+    <meta property="og:title" content="Spidey Spelling for Oakley College Kids">
+    <meta property="og:description" content="A web-slinging spelling game for Oakley College kids! Test and improve your spelling skills with our interactive flashcards.">
+    <meta property="og:image" content="https://spelling-oakley.netlify.app/assets/android-chrome-512x512.png">
+    <meta property="og:url" content="https://spelling-oakley.netlify.app/spidey/">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary"> <!-- 'summary' for smaller image card -->
+    <meta name="twitter:title" content="Spidey Spelling for Oakley College Kids">
+    <meta name="twitter:description" content="A web-slinging spelling game for Oakley College kids! Test and improve your spelling skills with our interactive flashcards.">
+    <meta name="twitter:image" content="https://spelling-oakley.netlify.app/assets/android-chrome-512x512.png">
+
+    <!-- Standard favicon -->
+    <link rel="icon" href="/assets/spider.svg" type="image/svg+xml">
+    
+    <!-- PNG icons for different sizes -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+    <!-- Android Chrome Icons -->
+    <link rel="icon" sizes="192x192" href="/assets/android-chrome-192x192.png">
+    <link rel="icon" sizes="512x512" href="/assets/android-chrome-512x512.png">
+
+    <!-- Installable app (Chrome "Install app", iOS "Add to Home Screen") -->
+    <link rel="manifest" href="/spidey/site.webmanifest">
+    <meta name="theme-color" content="#e0262b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Spidey Spelling">
+</head>
+<body onkeydown="event.preventDefault()">
+    <div id="header">
+        <img id="header-image" src="../assets/spider.svg" width="56" height="56" alt=""/>
+        <h2>Spidey Spelling</h2>
+    </div>
+    <button id="installButton" class="install-button" hidden>&#x1F4F2; Install app</button>
+    
+    <div id="dashboard" class="dashboard">
+        <div class="dashcards" style="flex-grow:1">
+            <div>Word List:</div>
+            <ul id="wordList"></ul>
+        </div>
+        <div class="dashcards" style="flex-grow:3">
+            <!-- <p>Current Word: <span id="currentWordNumber">1</span> of <span id="totalWords"></span></p> -->
+
+            <div class="flashcard" onclick="toggleCard()" role="button" aria-label="Reveal the word">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <p>Reveal the word!</p>
+                        <img src="../assets/spider-swing.svg" id="answer-correct-img" alt="Correct Answer Image" style="display: none;">
+                    </div>
+                    <div class="card-back">
+                        <p id="cardWord"></p>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            
+            <button class="listen" onclick="speakWord()" title="Listen to the word">&#x1F50A; Listen <span id="accentLabel" class="accent"></span></button>
+        </div>
+        <!-- <div>
+            <button class="toggleButton" onclick="toggleSettings()">
+                <span>&#9881;</span>
+            </button>
+        </div> -->
+    </div>
+    <div id="settingsMenu" class="dashboard hidden">
+        <div style="flex-grow:1">
+        </div>
+        <div style="flex-grow:3">
+            <p><button class="listen" onclick="savePreferences('random')">Random</button></p>
+            <p><button class="listen" onclick="savePreferences('../assets/spider-swing.svg')">Spidey</button></p>
+            <p><button class="listen" onclick="savePreferences('../assets/dancing-t-rex.gif')">Dancing T-Rex</button></p>
+            <p><button class="listen" onclick="savePreferences('../assets/velociraptors.gif')">Velociraptors</button></p>
+            <p><button class="listen" onclick="savePreferences('../assets/peppa-george2.gif')">Peppa &amp; George</button></p>
+            <p><button class="listen" onclick="savePreferences('../assets/pikachu-dance.gif')">Pikachu</button></p>
+        </div>
+        <!-- <div>
+            <button class="toggleButton" onclick="toggleSettings()">
+                <span>&#9881;</span>
+            </button>
+        </div> -->
+    </div>
+    
+    <input type="text" id="userInput" readonly>
+    <p id="feedback"></p>
+    <div id="virtualKeyboard"></div>
+
+    <script src="spelling.js?w202648"></script>
+    <script src="../confetti.js"></script>
+    <script src="../install.js"></script>
+</body>
+</html>

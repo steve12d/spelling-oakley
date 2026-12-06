@@ -233,11 +233,18 @@ function showBanner(title, kind, sub, button) {
         s.textContent = sub;
         banner.appendChild(s);
     }
-    if (button) {
-        const b = document.createElement('button');
-        b.textContent = button.label;
-        b.onclick = button.onClick;
-        banner.appendChild(b);
+    const buttons = [].concat(button || []);
+    if (buttons.length) {
+        const row = document.createElement('div');
+        row.className = 'buttons';
+        buttons.forEach(spec => {
+            const b = document.createElement('button');
+            b.textContent = spec.label;
+            if (spec.secondary) b.className = 'secondary';
+            b.onclick = spec.onClick;
+            row.appendChild(b);
+        });
+        banner.appendChild(row);
     }
 }
 
@@ -293,6 +300,7 @@ function displayCard() {
     $('cardWord').textContent = currentQuizWord;
     $('userInput').value = '';
     $('userInput').style.color = '';
+    setupTiles();
     setFeedback('');
     pickAccent();
     drawMarkers();
@@ -368,6 +376,13 @@ async function wordFinished() {
     showBanner(`FULL TIME: ${saves} / ${total} SAVED`, 'final', message, { label: 'Play again', onClick: kickOff });
 }
 
+function registerSlip(message) {
+    if (slipped) return;
+    slipped = true;
+    setFeedback(message, 'warn');
+    drawMarkers();
+}
+
 /* ---------- typing ---------- */
 function isOnTrack(value) {
     return currentQuizWord.toLowerCase().startsWith(value);
@@ -382,11 +397,7 @@ function updateInputValue(char) {
         playRightLetter();
     } else {
         playWrongLetter();
-        if (wasOnTrack && !slipped) {
-            slipped = true;
-            setFeedback('Slip! Fix it with ⌫. The striker smells a goal…', 'warn');
-            drawMarkers();
-        }
+        if (wasOnTrack) registerSlip('Slip! Fix it with ⌫. The striker smells a goal…');
     }
     highlightCorrectness();
     checkAnswer();
@@ -444,11 +455,16 @@ function createVirtualKeyboard() {
 
 document.addEventListener('keydown', event => {
     const key = event.key.toLowerCase();
-    if (key === 'backspace') applyBackspace();
+    if (key === 'backspace') { if (mode === 'normal') applyBackspace(); }
     else if (key === 'enter' && !$('banner').classList.contains('hidden')) {
         const btn = $('banner').querySelector('button');
         if (btn) btn.click();
-    } else if ((key.length === 1 && key >= 'a' && key <= 'z') || key === "'") updateInputValue(key);
+    } else if (key === 'escape') closeSettings();
+    else if ((key.length === 1 && key >= 'a' && key <= 'z') || key === "'") {
+        if (!$('settings').hidden) return;
+        if (mode === 'easy') typeTile(key);
+        else updateInputValue(key);
+    }
 });
 
 /* ---------- speech (accent rotates per word: US 50%, UK 25%, Irish 25%) ---------- */
@@ -489,9 +505,240 @@ function speakWord(lang = currentAccent) {
 
 if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
+/* ---------- settings: keeper avatar and game mode ---------- */
+function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* private mode */ }
+}
+
+const AVATARS = {
+    classic:  { name: 'Classic',  head: 'human', hair: 'short',    kit: '#c8ff1a', trim: '#111111', shorts: '#111111', socks: '#111111', glove: '#ff7a00', skin: '#f1c27d', hairColor: '#4a2c12' },
+    ponytail: { name: 'Ponytail', head: 'human', hair: 'ponytail', kit: '#ff4fa3', trim: '#ffffff', shorts: '#3b1d5e', socks: '#ff4fa3', glove: '#ffd23f', skin: '#e8b98a', hairColor: '#2b1a0e' },
+    curly:    { name: 'Curly',    head: 'human', hair: 'curly',    kit: '#a855f7', trim: '#ffd23f', shorts: '#1e1b4b', socks: '#a855f7', glove: '#22d3ee', skin: '#8d5524', hairColor: '#111111' },
+    sunny:    { name: 'Sunny',    head: 'human', hair: 'spiky',    kit: '#ff8c1a', trim: '#111111', shorts: '#111111', socks: '#ff8c1a', glove: '#22c55e', skin: '#f6d1b0', hairColor: '#f2c14e' },
+    panda:    { name: 'Panda',    head: 'panda', hair: 'none',     kit: '#22c55e', trim: '#111111', shorts: '#111111', socks: '#111111', glove: '#ffffff', skin: '#1a1a1a', hairColor: '#111111' },
+    tiger:    { name: 'Tiger',    head: 'tiger', hair: 'none',     kit: '#14b8a6', trim: '#111111', shorts: '#0f172a', socks: '#14b8a6', glove: '#ffd23f', skin: '#f28c28', hairColor: '#111111' },
+    robot:    { name: 'Robot',    head: 'robot', hair: 'none',     kit: '#e2e8f0', trim: '#0ea5e9', shorts: '#475569', socks: '#475569', glove: '#ef4444', skin: '#94a3b8', hairColor: '#111111' },
+    rainbow:  { name: 'Rainbow',  head: 'human', hair: 'ponytail', kit: '#facc15', trim: '#ef4444', shorts: '#2563eb', socks: '#ef4444', glove: '#a855f7', skin: '#c68642', hairColor: '#7c2d12' },
+};
+let avatar = AVATARS[storageGet('keeperAvatar')] ? storageGet('keeperAvatar') : 'classic';
+let mode = storageGet('keeperMode') === 'easy' ? 'easy' : 'normal';
+
+function dressKeeper(el, id) {
+    const a = AVATARS[id];
+    el.dataset.head = a.head;
+    el.dataset.hair = a.hair;
+    for (const [prop, value] of Object.entries({ kit: a.kit, trim: a.trim, shorts: a.shorts, socks: a.socks, glove: a.glove, skin: a.skin, hair: a.hairColor })) {
+        el.style.setProperty('--' + prop, value);
+    }
+}
+
+function setAvatar(id) {
+    avatar = id;
+    storageSet('keeperAvatar', id);
+    dressKeeper(keeper, id);
+    document.querySelectorAll('#avatarGrid button').forEach(b => b.setAttribute('aria-pressed', b.dataset.avatar === id));
+}
+
+function buildAvatarGrid() {
+    const grid = $('avatarGrid');
+    const art = $('keeperArt').innerHTML;
+    for (const [id, a] of Object.entries(AVATARS)) {
+        const button = document.createElement('button');
+        button.dataset.avatar = id;
+        button.setAttribute('aria-label', a.name);
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '-36 -98 72 102');
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'kp');
+        g.innerHTML = art;
+        dressKeeper(g, id);
+        svg.appendChild(g);
+        button.appendChild(svg);
+        button.appendChild(document.createTextNode(a.name));
+        button.onclick = () => setAvatar(id);
+        grid.appendChild(button);
+    }
+}
+
+function setMode(newMode) {
+    const changed = newMode !== mode;
+    mode = newMode;
+    storageSet('keeperMode', mode);
+    document.body.classList.toggle('easy', mode === 'easy');
+    document.querySelectorAll('.mode-toggle button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    if (changed) {
+        $('userInput').value = '';
+        setupTiles();
+        if ($('banner').classList.contains('intro')) showIntro();
+    }
+}
+
+function openSettings() {
+    $('settings').hidden = false;
+}
+
+function closeSettings() {
+    $('settings').hidden = true;
+}
+
+/* ---------- easy mode: drag letter tiles into the boxes ---------- */
+function shuffled(letters) {
+    let out = letters.slice();
+    for (let attempt = 0; attempt < 10; attempt++) {
+        for (let i = out.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [out[i], out[j]] = [out[j], out[i]];
+        }
+        if (out.join('') !== letters.join('')) break;
+    }
+    return out;
+}
+
+function setupTiles() {
+    const slots = $('slots');
+    const tray = $('tray');
+    slots.innerHTML = '';
+    tray.innerHTML = '';
+    const letters = currentQuizWord.split('');
+    $('tileArea').style.setProperty('--n', letters.length);
+    letters.forEach((_, i) => {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.dataset.i = i;
+        slots.appendChild(slot);
+    });
+    shuffled(letters).forEach(letter => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.textContent = letter;
+        tile.dataset.letter = letter.toLowerCase();
+        tile.addEventListener('pointerdown', tilePointerDown);
+        tray.appendChild(tile);
+    });
+}
+
+const emptySlots = () => [...document.querySelectorAll('#slots .slot:not(.filled)')];
+
+function placeTile(tile, slot) {
+    const i = Number(slot.dataset.i);
+    if (tile.dataset.letter === currentQuizWord[i].toLowerCase()) {
+        slot.textContent = currentQuizWord[i];
+        slot.classList.add('filled');
+        tile.classList.add('used');
+        playRightLetter();
+        if (!emptySlots().length) wordFinished();
+    } else {
+        playWrongLetter();
+        for (const el of [slot, tile]) {
+            el.classList.remove('shake');
+            void el.offsetWidth;
+            el.classList.add('shake');
+        }
+        registerSlip('Not that box! The striker smells a goal…');
+    }
+}
+
+function typeTile(key) {
+    if (busy) return;
+    const slot = emptySlots()[0];
+    if (!slot) return;
+    const tile = [...document.querySelectorAll('#tray .tile:not(.used)')].find(t => t.dataset.letter === key);
+    if (tile) {
+        placeTile(tile, slot);
+    } else {
+        playWrongLetter();
+        registerSlip('Not that letter! The striker smells a goal…');
+    }
+}
+
+// Nearest empty box to the finger, so drops don't have to be pixel perfect
+function slotNear(x, y) {
+    let best = null;
+    let bestDist = Infinity;
+    for (const slot of emptySlots()) {
+        const r = slot.getBoundingClientRect();
+        const dx = x - (r.left + r.width / 2);
+        const dy = y - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy * 0.6);
+        if (Math.abs(dx) < r.width * 0.9 + 6 && Math.abs(dy) < r.height + 24 && dist < bestDist) {
+            best = slot;
+            bestDist = dist;
+        }
+    }
+    return best;
+}
+
+let drag = null;
+
+function tilePointerDown(event) {
+    const tile = event.currentTarget;
+    if (busy || drag || tile.classList.contains('used')) return;
+    event.preventDefault();
+    if (audioContext && audioContext.state === 'suspended') audioContext.resume();
+    const r = tile.getBoundingClientRect();
+    drag = { tile, x0: event.clientX, y0: event.clientY, dx: event.clientX - r.left, dy: event.clientY - r.top, ghost: null, hot: null };
+    document.addEventListener('pointermove', tilePointerMove);
+    document.addEventListener('pointerup', tilePointerUp);
+    document.addEventListener('pointercancel', tilePointerUp);
+}
+
+function tilePointerMove(event) {
+    if (!drag) return;
+    if (!drag.ghost) {
+        if (Math.hypot(event.clientX - drag.x0, event.clientY - drag.y0) < 6) return;
+        const r = drag.tile.getBoundingClientRect();
+        drag.ghost = drag.tile.cloneNode(true);
+        drag.ghost.classList.add('ghost');
+        drag.ghost.style.width = r.width + 'px';
+        drag.ghost.style.height = r.height + 'px';
+        document.body.appendChild(drag.ghost);
+        drag.tile.classList.add('lifted');
+    }
+    drag.ghost.style.left = (event.clientX - drag.dx) + 'px';
+    drag.ghost.style.top = (event.clientY - drag.dy) + 'px';
+    const hot = slotNear(event.clientX, event.clientY);
+    if (hot !== drag.hot) {
+        if (drag.hot) drag.hot.classList.remove('hot');
+        if (hot) hot.classList.add('hot');
+        drag.hot = hot;
+    }
+}
+
+function tilePointerUp() {
+    if (!drag) return;
+    const { tile, ghost, hot } = drag;
+    drag = null;
+    document.removeEventListener('pointermove', tilePointerMove);
+    document.removeEventListener('pointerup', tilePointerUp);
+    document.removeEventListener('pointercancel', tilePointerUp);
+    if (ghost) ghost.remove();
+    tile.classList.remove('lifted');
+    if (hot) hot.classList.remove('hot');
+    if (busy) return;
+    if (!ghost) {
+        // a tap puts the tile in the first empty box
+        const slot = emptySlots()[0];
+        if (slot) placeTile(tile, slot);
+    } else if (hot) {
+        placeTile(tile, hot);
+    }
+}
+
 /* ---------- start ---------- */
+function showIntro() {
+    showBanner('READY, KEEPER?', 'intro',
+        mode === 'easy'
+            ? 'Drag the letters into the right boxes to save the penalty. A wrong box or a peek and they score!'
+            : 'Spell the word right to save the penalty. A slip or a peek and they score!',
+        [{ label: 'Kick off!', onClick: kickOff }, { label: '👕 Keeper & mode', secondary: true, onClick: openSettings }]);
+}
+
 createVirtualKeyboard();
+buildAvatarGrid();
+setAvatar(avatar);
+setMode(mode);
 displayCard();
-showBanner('READY, KEEPER?', 'intro',
-    'Spell the word right to save the penalty. A slip or a peek and they score!',
-    { label: 'Kick off!', onClick: kickOff });
+showIntro();

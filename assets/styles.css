@@ -517,3 +517,8 @@ ul#wordList li {
     cursor: pointer;
 }
 .install-button[hidden] { display: none; }
+
+/* back-to-the-game-chooser button (added by home.js), tucked in the top left */
+#header { position: relative; }
+#header .home-button { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); background: #1d3fbf; border-color: #1a1a1a; }
+#header .home-button:active { transform: translateY(calc(-50% + 2px)); }

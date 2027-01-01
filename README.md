@@ -6,7 +6,7 @@ The home page (`/`) is an app finder. There are three games:
 
 - **Spidey Spelling** (`/spidey/`): plays Sister's lists.
 - **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Pick a keeper avatar, switch between Brother's and Sister's lists (or add `?list=sister`), and switch on Easy mode to drag letter tiles instead of typing (one free wrong box per word).
-- **Hedgehog Dash** (`/dash/`): a speedy hedgehog races along a beach path with a robot in the way for every word. Spell it right (no slips, no peeking) and he jumps on the robot; words in a row make him faster and earn more stars. Bump a robot and he starts over (or goes back to the last checkpoint flag, if that's chosen in settings). Also has a hedgehog picker, the Brother/Sister list switch (`?list=sister`) and Easy mode.
+- **Hedgehog Dash** (`/dash/`): a speedy hedgehog races along a beach path with a robot in the way for every word. Spell it right (no slips, no peeking) and he jumps on the robot; words in a row make him faster and earn more stars. Bump a robot and he starts over (or goes back to the last checkpoint flag, if that's chosen in settings). Pick from 8 cartoon hedgehog heroes (colours, quill styles and accessories), the Brother/Sister list switch (`?list=sister`) and Easy mode.
 
 Each game folder has its own `site.webmanifest`, and `install.js` registers the shared `sw.js` for it, so each game can be installed as its own app.
 

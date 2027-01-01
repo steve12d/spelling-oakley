@@ -207,7 +207,7 @@ function render() {
     const camX = Math.max(0, Math.min(heroX - 120, courseEnd() - VIEW_W));
     world.setAttribute('transform', `translate(${-camX} 0)`);
     for (const layer of LAYERS) $(layer.id).setAttribute('transform', `translate(${(-camX * layer.speed).toFixed(1)} 0)`);
-    hero.setAttribute('transform', `translate(${heroX.toFixed(1)} ${GROUND + heroY}) rotate(${heroR} 0 -18)`);
+    hero.setAttribute('transform', `translate(${heroX.toFixed(1)} ${GROUND + heroY}) rotate(${heroR} 0 -30)`);
 }
 
 function setHero(state) {
@@ -764,15 +764,18 @@ function storageSet(key, value) {
     try { localStorage.setItem(key, value); } catch (e) { /* private mode */ }
 }
 
+// Pick-your-hero characters: fur and outfit colours, quill style and an accessory
 const HOGS = {
-    conker:   { name: 'Conker',   spines: '#8b5a2b', belly: '#f3dcb5', paws: '#d9a877', shoes: '#2fbf71', scarf: '#ffb703', goggle: '#e63946' },
-    ember:    { name: 'Ember',    spines: '#c2410c', belly: '#fde7c8', paws: '#f0b27a', shoes: '#1f2937', scarf: '#22d3ee', goggle: '#111111' },
-    rosie:    { name: 'Rosie',    spines: '#d9579b', belly: '#fff0f6', paws: '#f5b5cf', shoes: '#a855f7', scarf: '#ffd23f', goggle: '#7c3aed' },
-    midnight: { name: 'Midnight', spines: '#44403c', belly: '#e7e5e4', paws: '#a8a29e', shoes: '#f97316', scarf: '#a3e635', goggle: '#f97316' },
-    sandy:    { name: 'Sandy',    spines: '#d4a35a', belly: '#fff7e6', paws: '#eccb94', shoes: '#14b8a6', scarf: '#e11d48', goggle: '#14b8a6' },
-    minty:    { name: 'Minty',    spines: '#2e9e7a', belly: '#f0fdf4', paws: '#a7dcc6', shoes: '#f59e0b', scarf: '#ec4899', goggle: '#0f766e' },
+    zippy:  { name: 'Zippy',  quills: 'swept',  acc: 'none',     fur: '#1cb5c9', skin: '#fbe3c4', eyes: '#22a559', shoes: '#ff8a1c', trim: '#1e2a4a', accColor: '#ffd23f' },
+    ember:  { name: 'Ember',  quills: 'swept',  acc: 'scarf',    fur: '#e0532a', skin: '#fde2c0', eyes: '#2563eb', shoes: '#2b2b2b', trim: '#ffd23f', accColor: '#ffd23f' },
+    rosa:   { name: 'Rosa',   quills: 'bob',    acc: 'bow',      fur: '#b98cf5', skin: '#fff1e6', eyes: '#db2777', shoes: '#ff5fa2', trim: '#ffffff', accColor: '#ffd23f' },
+    comet:  { name: 'Comet',  quills: 'mohawk', acc: 'headband', fur: '#4f5bd5', skin: '#fde7d0', eyes: '#f59e0b', shoes: '#a3e635', trim: '#1f2937', accColor: '#a3e635' },
+    sunny:  { name: 'Sunny',  quills: 'shaggy', acc: 'goggles',  fur: '#f5c518', skin: '#fff4dc', eyes: '#0ea5e9', shoes: '#14b8a6', trim: '#ffffff', accColor: '#14b8a6' },
+    jade:   { name: 'Jade',   quills: 'shaggy', acc: 'headband', fur: '#22a06b', skin: '#f4f1dc', eyes: '#b45309', shoes: '#f8fafc', trim: '#f97316', accColor: '#f97316' },
+    cocoa:  { name: 'Cocoa',  quills: 'swept',  acc: 'goggles',  fur: '#8b5a2b', skin: '#f3dcb5', eyes: '#15803d', shoes: '#2fbf71', trim: '#ffffff', accColor: '#e63946' },
+    pepper: { name: 'Pepper', quills: 'mohawk', acc: 'scarf',    fur: '#44444c', skin: '#e7e5e4', eyes: '#06b6d4', shoes: '#f97316', trim: '#111111', accColor: '#22d3ee' },
 };
-let hog = HOGS[storageGet('dashHog')] ? storageGet('dashHog') : 'conker';
+let hog = HOGS[storageGet('dashHog')] ? storageGet('dashHog') : 'zippy';
 let mode = storageGet('dashMode') === 'easy' ? 'easy' : 'normal';
 let bumpRule = storageGet('dashBump') === 'checkpoint' ? 'checkpoint' : 'start';
 
@@ -790,14 +793,15 @@ function spikes(cx, cy, rIn, rOut, a0, a1, n, tilt = 0) {
 }
 
 function drawSpines(root) {
-    root.querySelector('.body-spines').setAttribute('d', spikes(-1, -19, 11, 21, 95, 295, 9, -12));
-    root.querySelector('.head-spines').setAttribute('d', spikes(7, -27, 8, 15, 185, 290, 4, -14));
     root.querySelector('.ball-spines').setAttribute('d', spikes(0, 0, 12, 19, 0, 360, 12, -15));
 }
 
 function dressHog(el, id) {
     const h = HOGS[id];
-    for (const prop of ['spines', 'belly', 'paws', 'shoes', 'scarf', 'goggle']) el.style.setProperty('--' + prop, h[prop]);
+    el.dataset.quills = h.quills;
+    el.dataset.acc = h.acc;
+    for (const prop of ['fur', 'skin', 'eyes', 'shoes', 'trim']) el.style.setProperty('--' + prop, h[prop]);
+    el.style.setProperty('--acc', h.accColor);
 }
 
 function setHog(id) {
@@ -814,7 +818,7 @@ function buildHogGrid() {
         const button = document.createElement('button');
         button.dataset.hog = id;
         button.setAttribute('aria-label', h.name);
-        const svg = svgEl('svg', { viewBox: '-26 -50 56 56' });
+        const svg = svgEl('svg', { viewBox: '-30 -76 60 80' });
         const g = svgEl('g', { class: 'hh idle' }, svg);
         g.innerHTML = art;
         dressHog(g, id);

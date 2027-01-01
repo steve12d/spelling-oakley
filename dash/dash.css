@@ -105,24 +105,34 @@ h1::first-letter { color: var(--lime); }
 /* hedgehog parts animate with CSS, in their own little coordinate systems */
 #heroArt *, .avatar-grid svg * { transform-box: view-box; transform-origin: 0 0; }
 .hh {
-    --spines: #8b5a2b; --belly: #f3dcb5; --paws: #d9a877;
-    --shoes: #2fbf71; --scarf: #ffb703; --goggle: #e63946;
+    --fur: #1cb5c9; --skin: #fbe3c4; --eyes: #22a559;
+    --shoes: #ff8a1c; --trim: #1e2a4a; --acc: #ffd23f;
 }
-.hh .curled, .hh .eye-hurt, .hh .dizzy { display: none; }
+.hh .curled, .hh .eye-hurt, .hh .dizzy, .hh .quills, .hh .acc { display: none; }
+.hh[data-quills="swept"] .q-swept, .hh[data-quills="mohawk"] .q-mohawk,
+.hh[data-quills="shaggy"] .q-shaggy, .hh[data-quills="bob"] .q-bob,
+.hh[data-acc="scarf"] .acc-scarf, .hh[data-acc="goggles"] .acc-goggles,
+.hh[data-acc="headband"] .acc-headband, .hh[data-acc="bow"] .acc-bow { display: inline; }
+.hh .ink > * { stroke: #1a1a1a; stroke-width: .8; stroke-linejoin: round; }
 .hh.ball .curled { display: inline; }
 .hh.ball .standing { display: none; }
 .hh.hurt .eye-hurt, .hh.hurt .dizzy { display: inline; }
 .hh.hurt .eye-ok { display: none; }
 .hh.ball .spin { animation: spin .35s linear infinite; }
+.hh.run .lean { transform: rotate(10deg); }
 .hh.run .leg.front { animation: stride .24s ease-in-out infinite alternate; }
 .hh.run .leg.back { animation: stride .24s ease-in-out infinite alternate-reverse; }
+.hh.run .arm.front { animation: swing .24s ease-in-out infinite alternate-reverse; }
+.hh.run .arm.back { animation: swing .24s ease-in-out infinite alternate; }
 .hh.run .bodybob { animation: runbob .12s ease-in-out infinite alternate; }
 .hh.run .scarf-tail, .hh.cheer .scarf-tail { animation: flap .18s ease-in-out infinite alternate; }
+.hh.cheer .arm { transform: rotate(-160deg); }
 .hh.idle .bodybob { animation: breathe 1.4s ease-in-out infinite alternate; }
 .hh.idle .leg.front { animation: tap .5s ease-in-out infinite alternate; }
 .hh .dizzy-spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes stride { from { transform: rotate(-45deg); } to { transform: rotate(40deg); } }
+@keyframes swing { from { transform: rotate(-55deg); } to { transform: rotate(50deg); } }
 @keyframes runbob { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
 @keyframes breathe { from { transform: translateY(0); } to { transform: translateY(-.8px); } }
 @keyframes tap { 0%, 60% { transform: rotate(0deg); } 100% { transform: rotate(-14deg); } }
@@ -382,7 +392,7 @@ button.listen:active { transform: translateY(3px); box-shadow: 0 1px 0 #000; }
 }
 .avatar-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 8px;
     margin-bottom: 12px;
 }

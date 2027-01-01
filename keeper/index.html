@@ -15,7 +15,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="keeper.css?v2">
+    <link rel="stylesheet" href="keeper.css?v3">
 
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -25,7 +25,7 @@
     <meta name="apple-mobile-web-app-title" content="Super Keeper">
 </head>
 <body onkeydown="event.preventDefault()">
-    <header id="topbar">
+    <header id="topbar" data-home-slot>
         <div class="brand">
             <img src="icon.svg" width="38" height="38" alt="">
             <h1>Super Keeper</h1>
@@ -274,5 +274,6 @@
     <script src="keeper.js?v3"></script>
     <script src="../confetti.js"></script>
     <script src="../install.js"></script>
+    <script src="../home.js"></script>
 </body>
 </html>

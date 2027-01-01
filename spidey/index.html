@@ -6,7 +6,7 @@
     <title>Spidey Spelling</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/styles.css?v4">
+    <link rel="stylesheet" href="../assets/styles.css?v5">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Makes the site responsive -->
     <meta name="description" content="A web-slinging spelling game for Oakley College kids! Test your spelling skills with our interactive flashcards.">
@@ -44,7 +44,7 @@
     <meta name="apple-mobile-web-app-title" content="Spidey Spelling">
 </head>
 <body onkeydown="event.preventDefault()">
-    <div id="header">
+    <div id="header" data-home-slot>
         <img id="header-image" src="../assets/spider.svg" width="56" height="56" alt=""/>
         <h2>Spidey Spelling</h2>
     </div>
@@ -105,5 +105,6 @@
     <script src="spelling.js?v2"></script>
     <script src="../confetti.js"></script>
     <script src="../install.js"></script>
+    <script src="../home.js"></script>
 </body>
 </html>

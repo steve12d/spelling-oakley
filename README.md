@@ -8,7 +8,9 @@ The home page (`/`) is an app finder. There are three games:
 - **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Pick a keeper avatar, switch between Brother's and Sister's lists (or add `?list=sister`), and switch on Easy mode to drag letter tiles instead of typing (one free wrong box per word).
 - **Hedgehog Dash** (`/dash/`): a speedy hedgehog races along a beach path with a robot in the way for every word. Spell it right (no slips, no peeking) and he jumps on the robot; words in a row make him faster and earn more stars. Bump a robot and he starts over (or goes back to the last checkpoint flag, if that's chosen in settings). Pick from 8 cartoon hedgehog heroes (colours, quill styles and accessories), the Brother/Sister list switch (`?list=sister`) and Easy mode.
 
-Each game folder has its own `site.webmanifest`, and `install.js` registers the shared `sw.js` for it, so each game can be installed as its own app.
+Each game has a 🏠 Games button at the top left (from `home.js`). It asks before leaving, then goes back to the chooser.
+
+The chooser and each game folder have their own `site.webmanifest`, and `install.js` registers the shared `sw.js` for each one. So you can install the chooser as one app with every game inside, or install each game as its own app.
 
 
 ## Spelling Bee Admin Tool

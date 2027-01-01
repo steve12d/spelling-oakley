@@ -464,3 +464,9 @@ body.easy #userInput, body.easy #virtualKeyboard { display: none; }
 @media (prefers-reduced-motion: reduce) {
     #keeper.ready .bob, #shootout li.current { animation: none; }
 }
+
+/* room for the 🏠 Games button on phones: drop the little logo and keep the title on one line */
+@media (max-width: 430px) {
+    .brand img { display: none; }
+    h1 { font-size: 1.2rem; white-space: nowrap; letter-spacing: 0; }
+}

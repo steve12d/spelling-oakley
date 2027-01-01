@@ -1,4 +1,4 @@
-// Sister's spelling lists (played in Spidey Spelling and Super Keeper).
+// Sister's spelling lists (played in Spidey Spelling, Super Keeper and Hedgehog Dash).
 // Add each new list at the top of both `words` and `phrases`, keyed by ISO year+week (e.g. 202648).
 window.WORD_LISTS = window.WORD_LISTS || {};
 

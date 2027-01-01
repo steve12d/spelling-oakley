@@ -2,10 +2,11 @@
 
 Fork of [spelling-bee](https://github.com/steve12d/spelling-bee) with the Oakley College (Gran Canaria) spelling lists. Word lists live in `words/`, one file per child: `words/sister.js` and `words/brother.js`. Add each new list at the top of `words` and `phrases`, keyed by ISO year+week (e.g. `202648`). The latest week loads by default; older weeks via `?week=YYYYWW`.
 
-The home page (`/`) is an app finder. There are two games:
+The home page (`/`) is an app finder. There are three games:
 
 - **Spidey Spelling** (`/spidey/`): plays Sister's lists.
 - **Super Keeper** (`/keeper/`): a penalty-saving football game. You are the goalkeeper; spell the word with no slips and no peeking to make the save. Pick a keeper avatar, switch between Brother's and Sister's lists (or add `?list=sister`), and switch on Easy mode to drag letter tiles instead of typing (one free wrong box per word).
+- **Hedgehog Dash** (`/dash/`): a speedy hedgehog races along a beach path with a robot in the way for every word. Spell it right (no slips, no peeking) and he jumps on the robot; words in a row make him faster and earn more stars. Bump a robot and he starts over (or goes back to the last checkpoint flag, if that's chosen in settings). Pick from 8 cartoon hedgehog heroes (colours, quill styles and accessories), the Brother/Sister list switch (`?list=sister`) and Easy mode.
 
 Each game folder has its own `site.webmanifest`, and `install.js` registers the shared `sw.js` for it, so each game can be installed as its own app.
 

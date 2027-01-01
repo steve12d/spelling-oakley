@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hedgehog Dash Spelling</title>
+    <meta name="description" content="A speedy spelling game for Oakley College kids! Spell each word to jump the robots. Bump one and you start over.">
+    <meta name="theme-color" content="#123a5e">
+
+    <meta property="og:title" content="Hedgehog Dash Spelling">
+    <meta property="og:description" content="A speedy spelling game for Oakley College kids! Spell each word to jump the robots. Bump one and you start over.">
+    <meta property="og:image" content="https://spelling-oakley.netlify.app/dash/icon-512.png">
+    <meta property="og:url" content="https://spelling-oakley.netlify.app/dash/">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dash.css?v1">
+
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="/dash/site.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Hedgehog Dash">
+</head>
+<body onkeydown="event.preventDefault()">
+    <header id="topbar">
+        <div class="brand">
+            <img src="icon.svg" width="38" height="38" alt="">
+            <h1>Hedgehog Dash</h1>
+        </div>
+        <button id="settingsButton" class="icon-button" onclick="openSettings()" title="Choose your hedgehog and game mode" aria-label="Settings">&#x1F994;</button>
+        <div id="scoreboard" aria-label="Score">
+            <div><span class="digit" id="stars">0</span><span class="lbl">&#x2605; stars</span></div>
+            <span class="sep"></span>
+            <div><span class="digit" id="tries">1</span><span class="lbl">try</span></div>
+        </div>
+    </header>
+
+    <div id="stage">
+        <svg id="scene" viewBox="0 0 400 230" role="img" aria-label="The hedgehog runs along the beach path towards the robots">
+            <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#5ec8f2"/>
+                    <stop offset=".75" stop-color="#bfeefc"/>
+                    <stop offset="1" stop-color="#fff4d6"/>
+                </linearGradient>
+                <pattern id="dirt" width="32" height="42" patternUnits="userSpaceOnUse">
+                    <rect width="32" height="42" fill="#c98a4b"/>
+                    <path d="M0 42 L32 10 V24 L14 42 Z" fill="#d69a5a"/>
+                    <circle cx="7" cy="12" r="1.6" fill="#a96e37"/>
+                    <circle cx="24" cy="33" r="2" fill="#a96e37"/>
+                    <circle cx="18" cy="6" r="1.1" fill="#e6b47a"/>
+                </pattern>
+                <pattern id="waves" width="40" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M2 5 Q7 2 12 5" stroke="#bff1ec" stroke-width="1" fill="none" opacity=".8"/>
+                    <path d="M24 9 Q29 6 34 9" stroke="#bff1ec" stroke-width="1" fill="none" opacity=".6"/>
+                </pattern>
+
+                <!-- background tiles, repeated along the course by dash.js -->
+                <g id="cloudTile">
+                    <g fill="#fff" opacity=".92">
+                        <ellipse cx="60" cy="40" rx="26" ry="9"/><ellipse cx="50" cy="34" rx="12" ry="9"/><ellipse cx="68" cy="31" rx="14" ry="11"/>
+                        <ellipse cx="270" cy="62" rx="22" ry="7"/><ellipse cx="262" cy="57" rx="10" ry="7"/><ellipse cx="277" cy="54" rx="11" ry="9"/>
+                    </g>
+                </g>
+                <g id="farTile">
+                    <path d="M0 168 L30 150 L62 156 L108 112 L128 118 L150 104 L172 120 L214 138 L256 124 L300 96 L318 104 L338 100 L372 140 L400 168 V175 H0 Z" fill="#8e6fb3"/>
+                    <path d="M108 112 L128 118 L150 104 L160 112 L146 116 L130 124 Z M300 96 L318 104 L338 100 L344 108 L320 110 Z" fill="#a78bc9"/>
+                </g>
+                <g id="midTile">
+                    <path d="M0 180 Q40 166 90 176 Q140 186 190 174 Q245 162 300 180 V190 H0 Z" fill="#f1cf7e"/>
+                    <g class="palm">
+                        <path d="M70 178 Q66 150 76 122" stroke="#8d5a2b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <g fill="#2f9e58">
+                            <path d="M76 122 Q92 110 108 122 Q92 116 76 124 Z"/>
+                            <path d="M76 122 Q60 108 44 118 Q60 114 76 124 Z"/>
+                            <path d="M76 122 Q84 102 98 100 Q86 108 77 123 Z"/>
+                            <path d="M76 122 Q66 102 54 102 Q66 110 75 123 Z"/>
+                            <path d="M76 122 Q96 124 102 138 Q90 128 76 124 Z"/>
+                        </g>
+                        <circle cx="74" cy="125" r="2.5" fill="#6b3f1d"/><circle cx="79" cy="126" r="2.5" fill="#6b3f1d"/>
+                    </g>
+                    <g class="palm">
+                        <path d="M222 176 Q228 156 220 138" stroke="#8d5a2b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                        <g fill="#35ad62">
+                            <path d="M220 138 Q234 128 248 138 Q234 133 220 140 Z"/>
+                            <path d="M220 138 Q206 126 192 135 Q206 131 220 140 Z"/>
+                            <path d="M220 138 Q226 120 238 118 Q228 126 221 139 Z"/>
+                            <path d="M220 138 Q212 120 202 120 Q212 127 219 139 Z"/>
+                        </g>
+                    </g>
+                    <path d="M140 184 q4 -8 8 0 M150 184 q3 -6 6 0" stroke="#5aa845" stroke-width="2" fill="none"/>
+                </g>
+
+                <!-- a robot baddie; feet at 0,0, facing left towards the hedgehog -->
+                <g id="robotArt">
+                    <path d="M0 -44 V-51" stroke="#444" stroke-width="1.6"/>
+                    <circle class="bot-light" cx="0" cy="-52" r="2.4" fill="#ffd23f"/>
+                    <path d="M-14 -25 L-22 -20 M-22 -20 l-4 -4 M-22 -20 l-4 3" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <path d="M14 -25 L21 -18 l4 -3 M21 -18 l3 4" stroke="#555" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <rect x="-17" y="-11" width="34" height="11" rx="5.5" fill="#333"/>
+                    <circle cx="-10" cy="-5.5" r="3.2" fill="#888"/><circle cx="0" cy="-5.5" r="3.2" fill="#888"/><circle cx="10" cy="-5.5" r="3.2" fill="#888"/>
+                    <rect x="-14" y="-35" width="28" height="25" rx="6" style="fill:var(--bot, #9aa5b1)" stroke="#222" stroke-width="1.5"/>
+                    <rect x="-8" y="-28" width="16" height="10" rx="2" fill="#222"/>
+                    <circle cx="-4" cy="-23" r="1.6" fill="#22c55e"/><circle cx="1" cy="-23" r="1.6" fill="#ef4444"/><circle cx="5.5" cy="-23" r="1.2" fill="#ffd23f"/>
+                    <path d="M-12 -35 A12 11 0 0 1 12 -35 Z" fill="#d7dee8" stroke="#222" stroke-width="1.5"/>
+                    <ellipse class="bot-eye" cx="-4" cy="-40" rx="5" ry="3.4" fill="#ff3b3b" stroke="#222" stroke-width="1"/>
+                    <circle cx="-5.5" cy="-41" r="1.1" fill="#ffd0d0"/>
+                </g>
+
+                <g id="starArt">
+                    <path d="M0 -7 L2 -2.3 L7 -2.2 L3.1 1 L4.4 6 L0 3.1 L-4.4 6 L-3.1 1 L-7 -2.2 L-2 -2.3 Z" fill="#ffd23f" stroke="#b7791f" stroke-width="1"/>
+                </g>
+            </defs>
+
+            <rect width="400" height="230" fill="url(#sky)"/>
+            <circle cx="338" cy="38" r="18" fill="#fff3a8"/>
+            <circle cx="338" cy="38" r="26" fill="#fff3a8" opacity=".35"/>
+            <g id="clouds"></g>
+            <g id="far"></g>
+            <rect y="160" width="400" height="30" fill="#2aa198"/>
+            <rect y="162" width="400" height="28" fill="url(#waves)"/>
+            <g id="mid"></g>
+
+            <g id="world">
+                <rect id="ground" x="-500" y="188" width="4000" height="42" fill="url(#dirt)"/>
+                <rect id="grass" x="-500" y="185" width="4000" height="6" rx="3" fill="#57b846"/>
+                <g id="course"></g>
+
+                <!-- the hedgehog; feet at 0,0, facing right. Colours come from the chosen hedgehog. -->
+                <g id="hero" class="hh idle"><g class="bodybob" id="heroArt">
+                    <g class="standing">
+                        <path class="scarf-tail" d="M3 -16 Q-9 -19 -21 -14 L-20 -9 Q-9 -13 3 -12 Z" style="fill:var(--scarf)"/>
+                        <g transform="translate(-4 -10)"><g class="leg back">
+                            <rect x="-2" y="0" width="4" height="7" rx="1.5" style="fill:var(--paws)"/>
+                            <ellipse cx="2" cy="8.5" rx="5.5" ry="3" style="fill:var(--shoes)" stroke="#00000055" stroke-width=".8"/>
+                            <path d="M-3 10.3 H7" stroke="#fff" stroke-width="1.2"/>
+                        </g></g>
+                        <path class="spines body-spines" style="fill:var(--spines)" stroke="#00000040" stroke-width=".8"/>
+                        <ellipse cx="0" cy="-18" rx="14" ry="13" style="fill:var(--spines)"/>
+                        <ellipse cx="6" cy="-15" rx="8" ry="8.5" style="fill:var(--belly)"/>
+                        <path class="spines head-spines" style="fill:var(--spines)" stroke="#00000040" stroke-width=".8"/>
+                        <circle cx="4" cy="-35" r="3" style="fill:var(--spines)"/>
+                        <circle cx="4" cy="-35" r="1.5" fill="#f4a3b4"/>
+                        <circle cx="8" cy="-27" r="10" style="fill:var(--spines)"/>
+                        <ellipse cx="13" cy="-24.5" rx="8" ry="7" style="fill:var(--belly)"/>
+                        <path d="M15 -27.5 Q24 -26.5 26.5 -22.5 Q22.5 -19 15 -20 Z" style="fill:var(--belly)"/>
+                        <circle cx="26.2" cy="-23" r="2.3" fill="#1a1a1a"/>
+                        <g class="eye-ok">
+                            <ellipse cx="14.5" cy="-29" rx="2.7" ry="3.3" fill="#fff"/>
+                            <circle cx="15.5" cy="-28.6" r="1.7" fill="#111"/>
+                            <circle cx="16" cy="-29.4" r=".6" fill="#fff"/>
+                        </g>
+                        <path class="eye-hurt" d="M12.5 -31 L16.5 -27 M16.5 -31 L12.5 -27" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M18 -21 Q20.5 -19 23 -20.6" stroke="#5a3a22" stroke-width="1" fill="none" stroke-linecap="round"/>
+                        <path d="M0 -32.5 Q9 -38.5 18 -34" style="stroke:var(--goggle)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <circle cx="11" cy="-36.3" r="3.6" fill="#8ee3ff" style="stroke:var(--goggle)" stroke-width="1.6"/>
+                        <circle cx="10" cy="-37.3" r="1" fill="#fff"/>
+                        <ellipse cx="6" cy="-14.5" rx="7.5" ry="3" style="fill:var(--scarf)" transform="rotate(-12 6 -14.5)"/>
+                        <path d="M9 -13 Q13.5 -9 16 -11.5" style="stroke:var(--paws)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                        <g transform="translate(4 -10)"><g class="leg front">
+                            <rect x="-2" y="0" width="4" height="7" rx="1.5" style="fill:var(--paws)"/>
+                            <ellipse cx="2" cy="8.5" rx="5.5" ry="3" style="fill:var(--shoes)" stroke="#00000055" stroke-width=".8"/>
+                            <path d="M-3 10.3 H7" stroke="#fff" stroke-width="1.2"/>
+                        </g></g>
+                        <g class="dizzy" transform="translate(8 -44)">
+                            <g class="dizzy-spin">
+                                <use href="#starArt" transform="translate(-8 0) scale(.5)"/>
+                                <use href="#starArt" transform="translate(8 0) scale(.5)"/>
+                                <use href="#starArt" transform="translate(0 -3) scale(.4)"/>
+                            </g>
+                        </g>
+                    </g>
+                    <!-- curled up into a spiky ball for jumping -->
+                    <g class="curled" transform="translate(0 -15)"><g class="spin">
+                        <path class="spines ball-spines" style="fill:var(--spines)" stroke="#00000040" stroke-width=".8"/>
+                        <circle r="14" style="fill:var(--spines)"/>
+                        <path d="M-8 -6 A10 10 0 0 1 8 -6" style="stroke:var(--belly)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+                        <path d="M6 7 A9 9 0 0 1 -6 7" style="stroke:var(--scarf)" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </g></g>
+                </g></g>
+
+                <g id="zap" style="display:none">
+                    <path d="M0 -46 L-8 -34 L-2 -33 L-10 -20 M0 -46 L6 -36 L1 -35 L9 -24 M-14 -40 L-24 -36 L-18 -32 L-28 -28" stroke="#fff35c" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+                    <circle cx="-14" cy="-24" r="16" fill="#fff35c" opacity=".35"/>
+                </g>
+                <g id="fx"></g>
+            </g>
+        </svg>
+        <div id="fade"></div>
+        <div id="banner" class="banner hidden" aria-live="polite"></div>
+    </div>
+
+    <ol id="track" aria-label="Robots on the course"></ol>
+
+    <div id="controls">
+        <div class="flashcard" onclick="toggleCard()" role="button" aria-label="Peek at the word">
+            <div class="card-inner">
+                <div class="card-front"><span>Peek 👀</span></div>
+                <div class="card-back"><span id="cardWord"></span></div>
+            </div>
+        </div>
+        <button class="listen" onclick="speakWord()" title="Listen to the word">&#x1F50A; Listen <span id="accentLabel" class="accent"></span></button>
+    </div>
+
+    <p id="feedback"></p>
+    <input type="text" id="userInput" readonly aria-label="Your spelling">
+    <div id="virtualKeyboard"></div>
+
+    <!-- Easy mode: drag the letter tiles into the right boxes -->
+    <div id="tileArea">
+        <div id="slots"></div>
+        <div id="tray"></div>
+    </div>
+
+    <div id="settings" class="modal" hidden onclick="if (event.target === this) closeSettings()">
+        <div class="sheet" role="dialog" aria-label="Settings">
+            <h2>Choose your hedgehog</h2>
+            <div id="hogGrid" class="avatar-grid"></div>
+            <h2>Word list</h2>
+            <div id="listToggle" class="mode-toggle"></div>
+            <h2>Game mode</h2>
+            <div class="mode-toggle">
+                <button data-mode="normal" onclick="setMode('normal')">&#x2328;&#xFE0F; Normal<small>Type the word</small></button>
+                <button data-mode="easy" onclick="setMode('easy')">&#x1F9E9; Easy<small>Drag letter tiles, one free miss</small></button>
+            </div>
+            <h2>Bump into a robot and&hellip;</h2>
+            <div class="mode-toggle">
+                <button data-bump="start" onclick="setBumpRule('start')">&#x21A9;&#xFE0F; Start over<small>Back to the very start</small></button>
+                <button data-bump="checkpoint" onclick="setBumpRule('checkpoint')">&#x1F6A9; Checkpoint<small>Back to the last flag</small></button>
+            </div>
+            <div class="sheet-actions">
+                <button id="installButton" class="install-button" hidden>&#x1F4F2; Install app</button>
+                <button class="done" onclick="closeSettings()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../words/brother.js?w202649"></script>
+    <script src="../words/sister.js?w202648"></script>
+    <script src="dash.js?v1"></script>
+    <script src="../confetti.js"></script>
+    <script src="../install.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Brother's spelling lists (played in Super Keeper, and Sister can switch to them too).
+// Brother's spelling lists (played in Super Keeper and Hedgehog Dash, and Sister can switch to them too).
 // Add each new list at the top of both `words` and `phrases`, keyed by ISO year+week (e.g. 202649).
 window.WORD_LISTS = window.WORD_LISTS || {};
 

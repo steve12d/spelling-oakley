@@ -8,10 +8,10 @@
         // Old bookmarks like /?week=202648 were for Spidey Spelling, which now lives at /spidey/
         if (new URLSearchParams(location.search).has('week')) location.replace('/spidey/' + location.search);
     </script>
-    <meta name="description" content="Spelling games for Oakley College kids: Spidey Spelling and Super Keeper.">
+    <meta name="description" content="Spelling games for Oakley College kids: Spidey Spelling, Super Keeper and Hedgehog Dash.">
     <meta name="theme-color" content="#1b2d5e">
     <meta property="og:title" content="Oakley Spelling Games">
-    <meta property="og:description" content="Spelling games for Oakley College kids: Spidey Spelling and Super Keeper.">
+    <meta property="og:description" content="Spelling games for Oakley College kids: Spidey Spelling, Super Keeper and Hedgehog Dash.">
     <meta property="og:image" content="https://spelling-oakley.netlify.app/keeper/icon-512.png">
     <meta property="og:url" content="https://spelling-oakley.netlify.app/">
     <meta property="og:type" content="website">
@@ -85,6 +85,14 @@
         .keeper h2 { font-family: 'Russo One', 'Arial Black', sans-serif; font-size: 1.6rem; text-shadow: 2px 2px 0 #000; }
         .keeper .play { background: #c8ff1a; color: #000; }
         .keeper img { border-radius: 16px; }
+        .dash {
+            background: linear-gradient(180deg, #5ec8f2 0%, #bfeefc 55%, #f1cf7e 100%);
+            color: #10283f;
+            box-shadow: 6px 6px 0 #f07b1d;
+        }
+        .dash h2 { font-family: 'Russo One', 'Arial Black', sans-serif; font-size: 1.6rem; color: #fff; -webkit-text-stroke: 1px #000; text-shadow: 2px 2px 0 #000; }
+        .dash .play { background: #f07b1d; color: #fff; }
+        .dash img { border-radius: 16px; }
         footer { margin-top: 28px; color: #9fb0d8; font-size: .85rem; }
     </style>
 </head>
@@ -106,6 +114,14 @@
             <div>
                 <h2>Super Keeper</h2>
                 <p>You're in goal! Spell the word right to save the penalty. Pick your keeper, and try Easy mode with letter tiles.</p>
+                <span class="play">Play &#x25B6;</span>
+            </div>
+        </a>
+        <a class="game dash" href="/dash/">
+            <img src="/dash/icon.svg" alt="">
+            <div>
+                <h2>Hedgehog Dash</h2>
+                <p>Race past the robots! Spell each word to jump one. Bump a robot and you start over.</p>
                 <span class="play">Play &#x25B6;</span>
             </div>
         </a>
